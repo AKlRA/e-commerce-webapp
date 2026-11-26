@@ -1,6 +1,6 @@
 # Santalum — Wood & Sandalwood E-commerce Template
 
-A frontend e-commerce template, branded **Santalum**, for a store selling sandalwood (*Santalum album*) and wood products. The layout and flows follow [unito.shop](https://unito.shop): soft pill navigation, minimal product tiles, "see it in context" setups, a "build your own" carousel, a two-column checkout and an announcement card. The theme is fixed to wood: parchment, sandalwood, walnut and turmeric tones, Fraunces + Manrope type, and wood-grain textures.
+A frontend e-commerce template, branded **Santalum**, for a store selling sandalwood (*Santalum album*) and wood products. The page structure follows [unito.shop](https://unito.shop): product grid, "see it in context" setups, a "build your own" carousel, 001–003 features and a two-column checkout. The visual design was produced with the [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill: a *Nature Distilled* editorial style with warm stone and ochre colours and Cormorant + Montserrat type, built around real product photography. See [`design-system/santalum/MASTER.md`](design-system/santalum/MASTER.md) for the tokens and the reasoning.
 
 ## Run
 
@@ -16,8 +16,8 @@ npm run preview  # serve the production build
 | Area | What's there |
 | --- | --- |
 | **Home** | Hero, curated setups list (with "Contains" and bundle price), product grid, "See it in a ritual" scenes, "Build your own" carousel, 001–003 features, tree-to-treasure story, testimonials, 10%-off newsletter, closing CTA |
-| **Shop** (`/shop`) | All / Collections / Pieces views, category filter, max-price slider, text filter, sorting, quick add, wood-colour swatches, wishlist hearts |
-| **Product** (`/product/:slug`) | Gallery with thumbnails and variant views, specs, option chips (weight, wood, blend), quantity stepper with stock limit, add to basket, wishlist, Details/Care/Shipping tabs, related products |
+| **Shop** (`/shop`) | Pieces / Collections views, category filter, max-price slider, sorting, always-visible add buttons, wishlist hearts |
+| **Product** (`/product/:slug`) | Gallery with detail crops, option chips (weight, wood, blend), quantity stepper with stock limit, add to basket, wishlist, Specifications/Care/Shipping accordion, related products |
 | **Rituals** (`/rituals`, `/rituals/:slug`) | Curated bundles at a discount; adds every piece to the basket in one click |
 | **Gift Box** (`/gift-box`) | 3-step configurator: box size and wood, then pieces (slot-limited), then engraving and gift note, with a live box preview and total |
 | **Cart drawer** | Slide-in basket, quantity editing, free-shipping progress meter |
@@ -36,15 +36,23 @@ src/
   data/products.ts          catalogue, setups (bundles), prices, discount codes
   context/StoreContext.tsx  cart, wishlist, discounts, drawer/search/toast state
   components/
-    ProductArt.tsx          SVG illustrations for every product (tinted per wood variant)
-    Layout.tsx              header, footer, announcement card, cart drawer, search, toast
+    Photo.tsx               cover-fit, lazy-loaded product photo
+    Layout.tsx              announcement bar, header, footer, cart drawer, search, toast
     Sections.tsx            product card, ritual scenes, build carousel, features, newsletter
     Icons.tsx
   pages/                    Home, Shop, Product, Rituals, GiftBox, Checkout, Misc (About, Wishlist, Confirmation), NotFound
   index.css                 wood theme tokens and all styles
 ```
 
-Product images are SVG illustrations, so the app has no image assets to host. To use real photography, replace `<ProductArt>` in the card, gallery and cart components with `<img>` tags and add an `images` field to `Product`.
+Product photos live in `public/images/`. They are Unsplash stand-ins used under the Unsplash License (sources in `public/images/CREDITS.md`); replace them with the store's own photography and update the `image` field in `data/products.ts`.
+
+## Design skill
+
+The `ui-ux-pro-max` skill is vendored in `.claude/skills/ui-ux-pro-max`, so Claude Code picks it up automatically in this repo. Query it directly with:
+
+```bash
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "product card hover" --domain ux
+```
 
 ## Next steps for production
 

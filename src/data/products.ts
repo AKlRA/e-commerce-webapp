@@ -1,17 +1,3 @@
-export type ArtKind =
-  | 'billet'
-  | 'chips'
-  | 'powder'
-  | 'oil'
-  | 'incense'
-  | 'cones'
-  | 'mala'
-  | 'box'
-  | 'comb'
-  | 'holder'
-  | 'soap'
-  | 'diffuser'
-
 export type Category = 'Raw Wood' | 'Oils & Attars' | 'Incense' | 'Rituals' | 'Craft' | 'Self-care'
 
 export interface Option {
@@ -27,7 +13,6 @@ export interface Product {
   name: string
   tagline: string
   category: Category
-  art: ArtKind
   price: number
   compareAt?: number
   rating: number
@@ -38,6 +23,7 @@ export interface Product {
   optionName: string
   options: Option[]
   stock: number
+  image: string
 }
 
 export const SANDAL = '#c99a6b'
@@ -52,7 +38,6 @@ export const products: Product[] = [
     name: 'Mysore Sandalwood Billet',
     tagline: 'Heartwood of Santalum album',
     category: 'Raw Wood',
-    art: 'billet',
     price: 2400,
     rating: 4.9,
     reviews: 128,
@@ -73,13 +58,13 @@ export const products: Product[] = [
       { label: '500 g', delta: 7800 },
     ],
     stock: 14,
+    image: '/images/billet.webp',
   },
   {
     slug: 'sandalwood-essential-oil',
     name: 'Sandalwood Essential Oil',
     tagline: 'Steam-distilled, single origin',
     category: 'Oils & Attars',
-    art: 'oil',
     price: 1850,
     compareAt: 2200,
     rating: 4.8,
@@ -100,13 +85,13 @@ export const products: Product[] = [
       { label: '30 ml', delta: 4900 },
     ],
     stock: 40,
+    image: '/images/oil.webp',
   },
   {
     slug: 'hand-rolled-agarbatti',
     name: 'Hand-rolled Agarbatti',
     tagline: 'Charcoal-free incense sticks',
     category: 'Incense',
-    art: 'incense',
     price: 450,
     rating: 4.7,
     reviews: 611,
@@ -125,13 +110,13 @@ export const products: Product[] = [
       { label: 'Chandan Vetiver', tint: '#7f8a5a' },
     ],
     stock: 120,
+    image: '/images/agarbatti.webp',
   },
   {
     slug: 'pure-chandan-powder',
     name: 'Pure Chandan Powder',
     tagline: 'Stone-ground heartwood',
     category: 'Self-care',
-    art: 'powder',
     price: 690,
     rating: 4.8,
     reviews: 207,
@@ -148,13 +133,13 @@ export const products: Product[] = [
       { label: 'Rakta Chandan', tint: RED_SANDAL, delta: 120 },
     ],
     stock: 60,
+    image: '/images/powder.webp',
   },
   {
     slug: 'sandalwood-japa-mala',
     name: 'Sandalwood Japa Mala',
     tagline: '108 hand-turned beads',
     category: 'Rituals',
-    art: 'mala',
     price: 1290,
     rating: 4.9,
     reviews: 94,
@@ -172,23 +157,23 @@ export const products: Product[] = [
       { label: 'Rosewood', tint: ROSEWOOD, delta: 150 },
     ],
     stock: 22,
+    image: '/images/mala.webp',
   },
   {
-    slug: 'carved-jewellery-box',
-    name: 'Carved Jewellery Box',
-    tagline: 'Mysore lattice carving',
+    slug: 'carved-incense-box',
+    name: 'Carved Incense Box',
+    tagline: 'Hand-cut lattice lid',
     category: 'Craft',
-    art: 'box',
     price: 3600,
     compareAt: 4200,
     rating: 4.9,
     reviews: 58,
     badge: 'Handcarved',
     description:
-      'A lidded box carved by third-generation master carvers, lined with raw silk. Each piece takes around 9 days and carries the maker’s mark underneath.',
+      'A lidded incense box carved by hand, with a pierced lattice lid that lets the smoke curl through while the box catches every flake of ash. Each piece takes around 9 days and carries the maker’s mark underneath.',
     specs: [
-      ['Dimensions', '18 × 12 × 8 cm'],
-      ['Lining', 'Raw silk'],
+      ['Dimensions', '30 × 6 × 6 cm'],
+      ['Holds', 'Sticks and cones'],
       ['Finish', 'Beeswax, no lacquer'],
       ['Lead time', 'Ships in 5–7 days'],
     ],
@@ -199,36 +184,13 @@ export const products: Product[] = [
       { label: 'Teak', tint: TEAK, delta: -600 },
     ],
     stock: 6,
-  },
-  {
-    slug: 'wide-tooth-wooden-comb',
-    name: 'Wide-tooth Wooden Comb',
-    tagline: 'Anti-static, hand-polished',
-    category: 'Self-care',
-    art: 'comb',
-    price: 540,
-    rating: 4.6,
-    reviews: 189,
-    description:
-      'Cut from a single piece of wood and polished with sandalwood oil. Glides through wet hair without snagging and leaves a faint, lasting fragrance.',
-    specs: [
-      ['Length', '17 cm'],
-      ['Finish', 'Sandalwood oil polish'],
-    ],
-    optionName: 'Wood',
-    options: [
-      { label: 'Sandalwood', tint: SANDAL, delta: 200 },
-      { label: 'Neem', tint: '#b8a06a' },
-      { label: 'Sheesham', tint: SHEESHAM },
-    ],
-    stock: 80,
+    image: '/images/carved-box.webp',
   },
   {
     slug: 'sheesham-incense-stand',
     name: 'Sheesham Incense Stand',
     tagline: 'Ash-catcher with brass inlay',
     category: 'Craft',
-    art: 'holder',
     price: 780,
     rating: 4.7,
     reviews: 73,
@@ -244,13 +206,13 @@ export const products: Product[] = [
       { label: 'Ebonised', tint: '#3a2a22', delta: 90 },
     ],
     stock: 34,
+    image: '/images/stand.webp',
   },
   {
     slug: 'dhoop-cones',
     name: 'Chandan Dhoop Cones',
     tagline: 'Slow-burning resin cones',
     category: 'Incense',
-    art: 'cones',
     price: 380,
     rating: 4.6,
     reviews: 140,
@@ -263,13 +225,13 @@ export const products: Product[] = [
     optionName: 'Pack',
     options: [{ label: 'Single box' }, { label: 'Pack of 3', delta: 640 }],
     stock: 90,
+    image: '/images/cones.webp',
   },
   {
     slug: 'chandan-bath-soap',
     name: 'Chandan Bath Bar',
     tagline: 'Cold-process, 72-hour cure',
     category: 'Self-care',
-    art: 'soap',
     price: 320,
     rating: 4.5,
     reviews: 260,
@@ -282,13 +244,13 @@ export const products: Product[] = [
     optionName: 'Pack',
     options: [{ label: 'Single' }, { label: 'Set of 4', delta: 840 }],
     stock: 150,
+    image: '/images/soap.webp',
   },
   {
     slug: 'sandalwood-chips',
     name: 'Sandalwood Chips',
     tagline: 'For havan, potpourri & burners',
     category: 'Raw Wood',
-    art: 'chips',
     price: 890,
     rating: 4.7,
     reviews: 101,
@@ -301,13 +263,13 @@ export const products: Product[] = [
     optionName: 'Weight',
     options: [{ label: '50 g' }, { label: '100 g', delta: 760 }],
     stock: 45,
+    image: '/images/chips.webp',
   },
   {
     slug: 'reed-diffuser',
     name: 'Chandan Reed Diffuser',
     tagline: 'Teak cap, rattan reeds',
     category: 'Oils & Attars',
-    art: 'diffuser',
     price: 1450,
     rating: 4.6,
     reviews: 66,
@@ -324,6 +286,7 @@ export const products: Product[] = [
       { label: 'Chandan & Oud', tint: '#5a3b2a', delta: 350 },
     ],
     stock: 30,
+    image: '/images/diffuser.webp',
   },
 ]
 
@@ -338,6 +301,7 @@ export interface Setup {
   description: string
   items: string[]
   scene: [string, string]
+  image: string
   discount: number
 }
 
@@ -346,27 +310,30 @@ export const setups: Setup[] = [
     slug: 'morning-puja',
     name: 'Morning Puja',
     kind: 'ritual',
-    description: 'Everything for a quiet, fragrant start — paste, smoke and a mala for your japa.',
+    description: 'Everything for a quiet, fragrant start: paste, smoke and a mala for your japa.',
     items: ['pure-chandan-powder', 'hand-rolled-agarbatti', 'sandalwood-japa-mala', 'sheesham-incense-stand'],
     scene: ['#e9d8bd', '#c9a77c'],
+    image: '/images/temple.webp',
     discount: 0.1,
   },
   {
     slug: 'self-care-shelf',
     name: 'Self-care Shelf',
     kind: 'routine',
-    description: 'A slow bathroom routine built on oil, powder and wood that ages beautifully.',
-    items: ['sandalwood-essential-oil', 'chandan-bath-soap', 'wide-tooth-wooden-comb', 'pure-chandan-powder'],
+    description: 'A slow bathroom routine built on oil, powder and a room that smells of the forest.',
+    items: ['sandalwood-essential-oil', 'chandan-bath-soap', 'reed-diffuser', 'pure-chandan-powder'],
     scene: ['#e4dccb', '#a9b08f'],
+    image: '/images/diffuser.webp',
     discount: 0.1,
   },
   {
     slug: 'heirloom-gift',
     name: 'Heirloom Gift',
     kind: 'gift set',
-    description: 'For weddings and housewarmings — pieces meant to be passed down.',
-    items: ['carved-jewellery-box', 'mysore-sandalwood-billet', 'sandalwood-essential-oil'],
+    description: 'For weddings and housewarmings: pieces meant to be passed down.',
+    items: ['carved-incense-box', 'mysore-sandalwood-billet', 'sandalwood-essential-oil'],
     scene: ['#ead2c0', '#a0644a'],
+    image: '/images/gift-crate.webp',
     discount: 0.12,
   },
 ]

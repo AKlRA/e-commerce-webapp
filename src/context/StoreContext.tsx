@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { DISCOUNT_CODES, FREE_SHIPPING_OVER, getProduct } from '../data/products'
 
@@ -88,10 +88,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     save('santalum.order', lastOrder)
   }, [lastOrder])
 
+  const toastTimer = useRef<number | undefined>(undefined)
   const notify = useCallback((msg: string) => {
     setToast(msg)
-    window.clearTimeout((notify as unknown as { t?: number }).t)
-    ;(notify as unknown as { t?: number }).t = window.setTimeout(() => setToast(null), 2600)
+    window.clearTimeout(toastTimer.current)
+    toastTimer.current = window.setTimeout(() => setToast(null), 2600)
   }, [])
 
   const addToCart: Store['addToCart'] = (slug, option, qty = 1, note, unitPrice) => {
@@ -142,7 +143,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const order: Order = {
       ...o,
       lines: cart,
-      id: 'NY-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      id: 'SA-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
       placedAt: new Date().toISOString(),
     }
     setLastOrder(order)

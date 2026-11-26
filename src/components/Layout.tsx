@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
 import { FREE_SHIPPING_OVER, formatINR, getProduct, products } from '../data/products'
-import ProductArt from './ProductArt'
-import { BagIcon, CloseIcon, HeartIcon, InstagramIcon, LeafMark, MenuIcon, MinusIcon, PlusIcon, SearchIcon } from './Icons'
+import Photo from './Photo'
+import { BagIcon, CloseIcon, HeartIcon, InstagramIcon, MenuIcon, MinusIcon, PlusIcon, SearchIcon } from './Icons'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -14,8 +14,9 @@ export default function Layout() {
 
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
       {checkout ? <CheckoutHeader /> : <Header />}
-      <main>
+      <main id="main">
         <Outlet />
       </main>
       {!checkout && <Footer />}
@@ -29,7 +30,7 @@ export default function Layout() {
 function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label="Santalum home">
-      SANTALUM
+      Santalum
     </Link>
   )
 }
@@ -43,96 +44,93 @@ function Header() {
   }, [pathname])
 
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <Wordmark />
-        <nav className={`pill-nav ${menu ? 'open' : ''}`} aria-label="Primary">
-          <NavLink to="/shop">Shop</NavLink>
-          <NavLink to="/rituals">Rituals</NavLink>
-          <NavLink to="/gift-box">Gift Box</NavLink>
-          <NavLink to="/about">About</NavLink>
-        </nav>
-        <div className="header-actions">
-          <button className="icon-pill" onClick={() => setSearchOpen(true)} aria-label="Search">
-            <SearchIcon />
-          </button>
-          <Link to="/wishlist" className="icon-pill hide-sm" aria-label="Wishlist">
-            <HeartIcon />
-            {wishlist.length > 0 && <span className="dot-count">{wishlist.length}</span>}
-          </Link>
-          <button className="icon-pill dark" onClick={() => setDrawerOpen(true)} aria-label={`Cart, ${count} items`}>
-            <BagIcon />
-            {count > 0 && <span className="dot-count">{count}</span>}
-          </button>
-          <button className="icon-pill show-sm" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>
+    <>
+      <div className="announce">
+        Free shipping on orders over ₹2,500 · New-harvest sandalwood oil is in stock
+      </div>
+      <header className="site-header">
+        <div className="container header-inner">
+          <button className="icon-btn show-sm" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>
             {menu ? <CloseIcon /> : <MenuIcon />}
           </button>
+          <nav className={`main-nav ${menu ? 'open' : ''}`} aria-label="Primary">
+            <NavLink to="/shop">Shop</NavLink>
+            <NavLink to="/rituals">Rituals</NavLink>
+            <NavLink to="/gift-box">Gift box</NavLink>
+            <NavLink to="/about">About</NavLink>
+          </nav>
+          <Wordmark />
+          <div className="header-actions">
+            <button className="icon-btn" onClick={() => setSearchOpen(true)} aria-label="Search">
+              <SearchIcon />
+            </button>
+            <Link to="/wishlist" className="icon-btn hide-sm" aria-label={`Wishlist, ${wishlist.length} items`}>
+              <HeartIcon />
+              {wishlist.length > 0 && <span className="count">{wishlist.length}</span>}
+            </Link>
+            <button className="icon-btn" onClick={() => setDrawerOpen(true)} aria-label={`Basket, ${count} items`}>
+              <BagIcon />
+              {count > 0 && <span className="count">{count}</span>}
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   )
 }
 
 function CheckoutHeader() {
   return (
     <header className="site-header plain">
-      <div className="container header-inner">
+      <div className="container header-inner checkout-head">
         <Wordmark />
-        <Link to="/shop" className="link-muted">Continue shopping</Link>
+        <Link to="/shop" className="text-link">Continue shopping</Link>
       </div>
     </header>
   )
 }
 
 function Footer() {
-  const [notice, setNotice] = useState(() => {
-    try {
-      return localStorage.getItem('santalum.notice') !== 'closed'
-    } catch {
-      return true
-    }
-  })
-  const close = () => {
-    setNotice(false)
-    try {
-      localStorage.setItem('santalum.notice', 'closed')
-    } catch {
-      /* ignore */
-    }
-  }
   return (
     <footer className="site-footer">
-      <div className="container footer-inner">
-        <LeafMark className="footer-mark" />
-        <ul className="footer-links">
-          <li><Link to="/shop">Shop</Link></li>
-          <li><Link to="/rituals">Rituals</Link></li>
-          <li><Link to="/about">About</Link></li>
-          <li><Link to="/about#contact">Contact us</Link></li>
-          <li><Link to="/about#policies">Privacy & Terms</Link></li>
-        </ul>
-        <ul className="footer-links">
-          <li><a href="mailto:hello@santalum.shop">hello@santalum.shop</a></li>
-          <li>Handcrafted in India</li>
-          <li>Legally sourced sandalwood</li>
-        </ul>
-        <a className="footer-ig" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
-          <InstagramIcon width={22} height={22} />
-        </a>
+      <div className="container footer-grid">
+        <div className="footer-brand">
+          <span className="wordmark light">Santalum</span>
+          <p>Sandalwood and woodcraft, legally sourced and made by hand.</p>
+        </div>
+        <div>
+          <p className="label">Shop</p>
+          <ul>
+            <li><Link to="/shop">All pieces</Link></li>
+            <li><Link to="/rituals">Rituals</Link></li>
+            <li><Link to="/gift-box">Gift box</Link></li>
+            <li><Link to="/wishlist">Wishlist</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="label">Help</p>
+          <ul>
+            <li><Link to="/about#contact">Contact us</Link></li>
+            <li><Link to="/about#policies">Shipping & returns</Link></li>
+            <li><Link to="/about#policies">Privacy & terms</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="label">Contact</p>
+          <ul>
+            <li><a href="mailto:hello@santalum.shop">hello@santalum.shop</a></li>
+            <li>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="with-icon">
+                <InstagramIcon /> Instagram
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 Santalum Woodcraft</span>
-        <span>Crafted slowly, shipped carefully.</span>
+        <span>© 2026 Santalum</span>
+        <span>Prices in INR, taxes included</span>
       </div>
-      {notice && (
-        <aside className="notice-card" role="status">
-          <button className="notice-close" onClick={close} aria-label="Dismiss">
-            <CloseIcon width={16} height={16} />
-          </button>
-          <strong>New harvest is here!</strong>
-          <p>Our 2026 sandalwood oil has finished curing. Hand-carved pieces are made to order and ship in 5–7 days.</p>
-        </aside>
-      )}
     </footer>
   )
 }
@@ -142,42 +140,44 @@ function CartDrawer() {
   const navigate = useNavigate()
   const left = Math.max(0, FREE_SHIPPING_OVER - subtotal)
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setDrawerOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false)
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [setDrawerOpen])
 
   return (
-    <div className={`drawer-root ${drawerOpen ? 'open' : ''}`} aria-hidden={!drawerOpen}>
+    <div className={`drawer-root ${drawerOpen ? 'open' : ''}`} aria-hidden={!drawerOpen} inert={!drawerOpen}>
       <div className="scrim" onClick={() => setDrawerOpen(false)} />
-      <aside className="drawer" role="dialog" aria-label="Cart">
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Basket">
         <div className="drawer-head">
-          <h2>Your basket <span className="muted">({count})</span></h2>
-          <button className="icon-pill" onClick={() => setDrawerOpen(false)} aria-label="Close cart">
+          <h2>Basket <span className="muted">({count})</span></h2>
+          <button className="icon-btn" onClick={() => setDrawerOpen(false)} aria-label="Close basket">
             <CloseIcon />
           </button>
         </div>
         {cart.length > 0 && (
           <div className="ship-meter">
-            <p>{left > 0 ? <>Add <b>{formatINR(left)}</b> more for free shipping</> : <>You’ve unlocked <b>free shipping</b> 🌿</>}</p>
-            <div className="meter"><span style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_OVER) * 100)}%` }} /></div>
+            <p>{left > 0 ? <>You’re <b>{formatINR(left)}</b> away from free shipping</> : <>Your order ships free</>}</p>
+            <div className="meter" role="progressbar" aria-label="Progress to free shipping" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100, (subtotal / FREE_SHIPPING_OVER) * 100))}>
+              <span style={{ transform: `scaleX(${Math.min(1, subtotal / FREE_SHIPPING_OVER)})` }} />
+            </div>
           </div>
         )}
         <div className="drawer-body">
           {cart.length === 0 ? (
             <div className="empty">
-              <LeafMark />
               <p>Your basket is empty.</p>
               <button className="btn" onClick={() => { setDrawerOpen(false); navigate('/shop') }}>Browse the shop</button>
             </div>
           ) : (
             cart.map((l) => {
               const p = getProduct(l.slug)!
-              const tint = p.options.find((o) => o.label === l.option)?.tint
               return (
                 <div key={l.key} className="line">
                   <Link to={`/product/${p.slug}`} className="line-thumb" onClick={() => setDrawerOpen(false)}>
-                    <ProductArt kind={p.art} tint={tint} />
+                    <Photo src={p.image} alt={p.name} />
                   </Link>
                   <div className="line-info">
                     <div className="line-top">
@@ -186,8 +186,8 @@ function CartDrawer() {
                     </div>
                     <span className="muted small">{l.option}{l.note ? ` · ${l.note}` : ''}</span>
                     <div className="line-bottom">
-                      <Stepper value={l.qty} onChange={(v) => setQty(l.key, v)} small />
-                      <button className="link-muted small" onClick={() => remove(l.key)}>Remove</button>
+                      <Stepper value={l.qty} onChange={(v) => setQty(l.key, v)} small label={p.name} />
+                      <button className="text-link small" onClick={() => remove(l.key)}>Remove</button>
                     </div>
                   </div>
                 </div>
@@ -198,7 +198,7 @@ function CartDrawer() {
         {cart.length > 0 && (
           <div className="drawer-foot">
             <div className="row-between"><span>Subtotal</span><b>{formatINR(subtotal)}</b></div>
-            <p className="muted small">Taxes included. Shipping & discounts at checkout.</p>
+            <p className="muted small">Taxes included. Shipping and discount codes at checkout.</p>
             <button className="btn btn-block" onClick={() => { setDrawerOpen(false); navigate('/checkout') }}>
               Checkout
             </button>
@@ -209,12 +209,12 @@ function CartDrawer() {
   )
 }
 
-export function Stepper({ value, onChange, small, max = 99 }: { value: number; onChange: (v: number) => void; small?: boolean; max?: number }) {
+export function Stepper({ value, onChange, small, max = 99, label = 'item' }: { value: number; onChange: (v: number) => void; small?: boolean; max?: number; label?: string }) {
   return (
     <div className={`stepper ${small ? 'small' : ''}`}>
-      <button onClick={() => onChange(value - 1)} aria-label="Decrease"><MinusIcon width={14} /></button>
+      <button onClick={() => onChange(value - 1)} aria-label={`Decrease quantity of ${label}`}><MinusIcon width={14} /></button>
       <span aria-live="polite">{value}</span>
-      <button onClick={() => onChange(Math.min(max, value + 1))} aria-label="Increase"><PlusIcon width={14} /></button>
+      <button onClick={() => onChange(Math.min(max, value + 1))} aria-label={`Increase quantity of ${label}`} disabled={value >= max}><PlusIcon width={14} /></button>
     </div>
   )
 }
@@ -248,23 +248,25 @@ function SearchOverlay() {
   return (
     <div className="search-root">
       <div className="scrim" onClick={() => setSearchOpen(false)} />
-      <div className="search-panel" role="dialog" aria-label="Search">
+      <div className="search-panel" role="dialog" aria-modal="true" aria-label="Search">
         <div className="search-input">
           <SearchIcon />
           <input
             autoFocus
-            placeholder="Search sandalwood, incense, malas…"
+            type="search"
+            aria-label="Search products"
+            placeholder="Search sandalwood, incense, malas"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && results[0] && go(results[0].slug)}
           />
-          <button className="icon-pill" onClick={() => setSearchOpen(false)} aria-label="Close search"><CloseIcon /></button>
+          <button className="icon-btn" onClick={() => setSearchOpen(false)} aria-label="Close search"><CloseIcon /></button>
         </div>
-        <p className="eyebrow">{q ? `${results.length} results` : 'Popular'}</p>
+        <p className="label">{q ? `${results.length} results` : 'Popular'}</p>
         <div className="search-results">
           {results.map((p) => (
             <button key={p.slug} className="search-hit" onClick={() => go(p.slug)}>
-              <span className="search-thumb"><ProductArt kind={p.art} tint={p.options[0].tint} /></span>
+              <span className="search-thumb"><Photo src={p.image} alt="" /></span>
               <span>
                 <b>{p.name}</b>
                 <span className="muted small">{p.category} · {formatINR(p.price)}</span>
@@ -280,5 +282,5 @@ function SearchOverlay() {
 
 function Toast() {
   const { toast } = useStore()
-  return <div className={`toast ${toast ? 'show' : ''}`} role="status">{toast}</div>
+  return <div className={`toast ${toast ? 'show' : ''}`} role="status" aria-live="polite">{toast}</div>
 }

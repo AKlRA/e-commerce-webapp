@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import ProductArt from '../components/ProductArt'
+import Photo from '../components/Photo'
 import { LockIcon, PinIcon, TruckIcon } from '../components/Icons'
 import { useStore } from '../context/StoreContext'
 import { formatINR, getProduct } from '../data/products'
@@ -91,13 +91,7 @@ export default function Checkout() {
   return (
     <div className="checkout">
       <form className="checkout-main" onSubmit={submit} noValidate>
-        <p className="eyebrow center">Express checkout</p>
-        <div className="express">
-          <button type="button" className="btn btn-block dark" onClick={() => setPay('upi')}>Pay with UPI</button>
-        </div>
-        <div className="or"><span>OR</span></div>
-
-        <div className="row-between"><h2 className="h3">Contact</h2><Link to="/about#contact" className="small link-muted">Need help?</Link></div>
+        <div className="row-between"><h2 className="h3">Contact</h2><Link to="/about#contact" className="small text-link">Need help?</Link></div>
         {Field({ k: 'email', label: 'Email', type: 'email', inputMode: 'email' })}
         <label className="check"><input type="checkbox" checked={f.news} onChange={(e) => setF({ ...f, news: e.target.checked })} /> Email me with harvest news and offers</label>
 
@@ -191,7 +185,7 @@ export default function Checkout() {
             return (
               <div key={l.key} className="sum-line">
                 <span className="sum-thumb">
-                  <ProductArt kind={p.art} tint={p.options.find((o) => o.label === l.option)?.tint} />
+                  <Photo src={p.image} alt="" />
                   <i>{l.qty}</i>
                 </span>
                 <span className="sum-name">
@@ -205,7 +199,7 @@ export default function Checkout() {
           {discountCode ? (
             <div className="row-between code-applied">
               <span>Code <b>{discountCode}</b> applied</span>
-              <button className="link-muted small" onClick={removeCode}>Remove</button>
+              <button className="text-link small" onClick={removeCode}>Remove</button>
             </div>
           ) : (
             <form
@@ -216,7 +210,7 @@ export default function Checkout() {
               }}
             >
               <input className="input" placeholder="Discount code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Discount code" />
-              <button className="btn btn-ghost" disabled={!code.trim()}>Apply</button>
+              <button className="btn btn-outline" disabled={!code.trim()}>Apply</button>
             </form>
           )}
           {codeErr && <p className="error small">{codeErr}</p>}

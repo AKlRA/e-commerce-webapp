@@ -1,36 +1,46 @@
 import { Link, useParams } from 'react-router-dom'
-import ProductArt from '../components/ProductArt'
-import { ContextSection, SetupScene } from '../components/Sections'
-import { CheckIcon } from '../components/Icons'
+import Photo from '../components/Photo'
+import { ContextSection } from '../components/Sections'
 import { useStore } from '../context/StoreContext'
 import { formatINR, getProduct, getSetup, setupPrice, setups } from '../data/products'
 import NotFound from './NotFound'
 
 export function Rituals() {
   return (
-    <section className="section">
-      <div className="container">
-        <p className="eyebrow">Curated setups</p>
-        <h1 className="display small">Rituals</h1>
-        <p className="lede narrow-left">Pieces chosen to be used together, bundled at up to 12% off.</p>
-        <div className="ritual-list">
+    <>
+      <section className="page-head">
+        <div className="container">
+          <h1 className="display small">Rituals</h1>
+          <p className="muted measure">Curated setups of pieces made to be used together, bundled at up to 12% off.</p>
+        </div>
+      </section>
+      <section className="section tight">
+        <div className="container ritual-list">
           {setups.map((s) => {
             const { price, full } = setupPrice(s)
             return (
-              <Link key={s.slug} to={`/rituals/${s.slug}`} className="ritual-card">
-                <SetupScene s={s} />
+              <article key={s.slug} className="ritual-row">
+                <Link to={`/rituals/${s.slug}`} className="ritual-media" tabIndex={-1} aria-hidden="true">
+                  <Photo src={s.image} alt="" />
+                </Link>
                 <div className="ritual-body">
-                  <span className="eyebrow">{s.kind}</span>
-                  <h2 className="h2">{s.name}</h2>
+                  <p className="label">{s.kind}</p>
+                  <h2 className="h2"><Link to={`/rituals/${s.slug}`}>{s.name}</Link></h2>
                   <p className="muted">{s.description}</p>
-                  <p className="small">{s.items.length} pieces · <b>{formatINR(price)}</b> <s className="muted">{formatINR(full)}</s></p>
+                  <ul className="contains-list">
+                    {s.items.map((i) => <li key={i}>{getProduct(i)!.name}</li>)}
+                  </ul>
+                  <p className="pdp-price">
+                    <span className="price">{formatINR(price)}</span> <s className="muted">{formatINR(full)}</s>
+                  </p>
+                  <Link to={`/rituals/${s.slug}`} className="btn btn-outline">View setup</Link>
                 </div>
-              </Link>
+              </article>
             )
           })}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
 
@@ -51,28 +61,29 @@ export function RitualDetail() {
 
   return (
     <>
-      <section className="section pdp">
+      <section className="pdp">
         <div className="container pdp-grid">
-          <div className="gallery-main scene-wrap"><SetupScene s={s} /></div>
+          <div className="gallery">
+            <div className="gallery-main"><Photo src={s.image} alt={`${s.name} setup`} eager /></div>
+          </div>
           <div className="pdp-info">
-            <nav className="crumbs small muted"><Link to="/rituals">Rituals</Link> / {s.name}</nav>
-            <h1 className="h1">{s.name} setup</h1>
-            <div className="pdp-price">
-              <b>{formatINR(price)}</b>
-              <s className="muted">{formatINR(full)}</s>
-              <span className="badge static">Save {Math.round(s.discount * 100)}%</span>
-            </div>
-            <hr />
+            <nav className="crumbs small" aria-label="Breadcrumb"><Link to="/rituals">Rituals</Link> <span aria-hidden="true">/</span> {s.name}</nav>
+            <h1 className="h1">{s.name}</h1>
             <p className="muted">{s.description}</p>
+            <div className="pdp-price">
+              <span className="price">{formatINR(price)}</span>
+              <s className="muted">{formatINR(full)}</s>
+              <span className="tag">Save {Math.round(s.discount * 100)}%</span>
+            </div>
             <p className="label">Contains</p>
             <ul className="contains">
               {s.items.map((i) => {
                 const p = getProduct(i)!
                 return (
                   <li key={i}>
-                    <Link to={`/product/${i}`} className="contains-thumb"><ProductArt kind={p.art} tint={p.options[0].tint} /></Link>
+                    <Link to={`/product/${i}`} className="contains-thumb" tabIndex={-1} aria-hidden="true"><Photo src={p.image} alt="" /></Link>
                     <div>
-                      <Link to={`/product/${i}`}><b>{p.name}</b></Link>
+                      <Link to={`/product/${i}`} className="contains-name">{p.name}</Link>
                       <span className="muted small">{p.options[0].label}</span>
                     </div>
                     <span className="small">{formatINR(p.price)}</span>
@@ -81,7 +92,7 @@ export function RitualDetail() {
               })}
             </ul>
             <button className="btn btn-block" onClick={addAll}>Add setup to basket · {formatINR(price)}</button>
-            <p className="small muted"><CheckIcon width={14} /> Packed together in a single cotton-wrapped box.</p>
+            <p className="small muted">Packed together in one cotton-wrapped box.</p>
           </div>
         </div>
       </section>
