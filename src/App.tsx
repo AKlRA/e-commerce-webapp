@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { StoreProvider } from './context/StoreContext'
 import Checkout from './pages/Checkout'
@@ -10,10 +10,13 @@ import Product from './pages/Product'
 import { RitualDetail, Rituals } from './pages/Rituals'
 import Shop from './pages/Shop'
 
+// The hosted preview (npm run build:artifact) can't use real URLs, so it keeps routes in memory.
+const Router = import.meta.env.VITE_MEMORY_ROUTER ? MemoryRouter : BrowserRouter
+
 export default function App() {
   return (
     <StoreProvider>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
@@ -29,7 +32,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </Router>
     </StoreProvider>
   )
 }

@@ -11,6 +11,10 @@ npm run build    # type-check + production build to dist/
 npm run preview  # serve the production build
 ```
 
+## Hosted preview
+
+`npm run build:artifact` builds a single-page version (routes kept in memory, relative image paths) to `dist-artifact/santalum.html`, for hosting where real URLs aren't available, such as a claude.ai artifact. For production, deploy the normal `npm run build` output (for example to Vercel or Netlify, with all routes rewritten to `index.html`).
+
 ## Features
 
 | Area | What's there |

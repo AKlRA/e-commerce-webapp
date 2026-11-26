@@ -19,10 +19,12 @@ export default function Photo({ src, alt, className, focus, zoom, eager }: Props
     style.transform = `scale(${zoom})`
     style.transformOrigin = focus ?? 'center'
   }
+  // Resolve against Vite's base so images also work when the site is served from a sub-path.
+  const url = /^(https?:|data:)/.test(src) ? src : import.meta.env.BASE_URL + src.replace(/^\//, '')
   return (
     <img
       className={`photo ${className ?? ''}`}
-      src={src}
+      src={url}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
