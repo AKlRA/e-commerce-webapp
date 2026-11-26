@@ -1,6 +1,6 @@
 # Santalum — Wood & Sandalwood E-commerce Template
 
-A frontend e-commerce template, branded **Santalum**, for a store selling sandalwood (*Santalum album*) and wood products. The page structure follows [unito.shop](https://unito.shop): product grid, "see it in context" setups, a "build your own" carousel, 001–003 features and a two-column checkout. The visual design was produced with the [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) skill: a *Nature Distilled* editorial style with warm stone and ochre colours and Cormorant + Montserrat type, built around real product photography. See [`design-system/santalum/MASTER.md`](design-system/santalum/MASTER.md) for the tokens and the reasoning.
+A frontend e-commerce template, branded **Santalum**, for a store selling sandalwood (*Santalum album*) and wood products. The design language (Host Grotesk + Azeret Mono type, 14px rounded tiles, pill controls, centred setups carousel, rounded "Build your own" band, khaki footer with notice card) is modelled on [unito.shop](https://unito.shop); colours, photography and copy are Santalum's own. See [`design-system/santalum/MASTER.md`](design-system/santalum/MASTER.md) for the tokens and how they map to the reference.
 
 ## Run
 

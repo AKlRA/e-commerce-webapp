@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { useStore } from '../context/StoreContext'
 import { FREE_SHIPPING_OVER, formatINR, getProduct, products } from '../data/products'
 import Photo from './Photo'
-import { BagIcon, CloseIcon, HeartIcon, InstagramIcon, MenuIcon, MinusIcon, PlusIcon, SearchIcon } from './Icons'
+import { BagIcon, CloseIcon, HeartIcon, InstagramIcon, LeafMark, MenuIcon, MinusIcon, PlusIcon, SearchIcon } from './Icons'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -44,92 +44,95 @@ function Header() {
   }, [pathname])
 
   return (
-    <>
-      <div className="announce">
-        Free shipping on orders over ₹2,500 · New-harvest sandalwood oil is in stock
-      </div>
-      <header className="site-header">
-        <div className="container header-inner">
-          <button className="icon-btn show-sm" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>
-            {menu ? <CloseIcon /> : <MenuIcon />}
-          </button>
-          <nav className={`main-nav ${menu ? 'open' : ''}`} aria-label="Primary">
+    <header className="site-header">
+      <div className="container header-inner">
+        <Wordmark />
+        <div className="header-right">
+          <nav className={`pill-nav ${menu ? 'open' : ''}`} aria-label="Primary">
             <NavLink to="/shop">Shop</NavLink>
             <NavLink to="/rituals">Rituals</NavLink>
             <NavLink to="/gift-box">Gift box</NavLink>
             <NavLink to="/about">About</NavLink>
           </nav>
-          <Wordmark />
-          <div className="header-actions">
-            <button className="icon-btn" onClick={() => setSearchOpen(true)} aria-label="Search">
-              <SearchIcon />
-            </button>
-            <Link to="/wishlist" className="icon-btn hide-sm" aria-label={`Wishlist, ${wishlist.length} items`}>
-              <HeartIcon />
-              {wishlist.length > 0 && <span className="count">{wishlist.length}</span>}
-            </Link>
-            <button className="icon-btn" onClick={() => setDrawerOpen(true)} aria-label={`Basket, ${count} items`}>
-              <BagIcon />
-              {count > 0 && <span className="count">{count}</span>}
-            </button>
-          </div>
+          <button className="pill-icon" onClick={() => setSearchOpen(true)} aria-label="Search">
+            <SearchIcon width={15} />
+          </button>
+          <Link to="/wishlist" className="pill-icon hide-sm" aria-label={`Wishlist, ${wishlist.length} items`}>
+            <HeartIcon width={15} />
+            {wishlist.length > 0 && <span className="count">{wishlist.length}</span>}
+          </Link>
+          <button className="pill-icon show-sm" onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu}>
+            {menu ? <CloseIcon width={15} /> : <MenuIcon width={15} />}
+          </button>
+          <button className="bag-btn" onClick={() => setDrawerOpen(true)} aria-label={`Basket, ${count} items`}>
+            <BagIcon width={15} />
+            {count > 0 && <span className="count">{count}</span>}
+          </button>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   )
 }
 
 function CheckoutHeader() {
   return (
     <header className="site-header plain">
-      <div className="container header-inner checkout-head">
+      <div className="container header-inner">
         <Wordmark />
-        <Link to="/shop" className="text-link">Continue shopping</Link>
+        <Link to="/shop" className="pill-link">Continue shopping</Link>
       </div>
     </header>
   )
 }
 
 function Footer() {
+  const [notice, setNotice] = useState(() => {
+    try {
+      return localStorage.getItem('santalum.notice') !== 'closed'
+    } catch {
+      return true
+    }
+  })
+  const close = () => {
+    setNotice(false)
+    try {
+      localStorage.setItem('santalum.notice', 'closed')
+    } catch {
+      /* storage unavailable */
+    }
+  }
   return (
     <footer className="site-footer">
-      <div className="container footer-grid">
-        <div className="footer-brand">
-          <span className="wordmark light">Santalum</span>
-          <p>Sandalwood and woodcraft, legally sourced and made by hand.</p>
+      <div className="footer-inner">
+        <LeafMark className="footer-mark" />
+        <ul className="footer-links">
+          <li><Link to="/shop">Shop</Link></li>
+          <li><Link to="/rituals">Rituals</Link></li>
+          <li><Link to="/about">About</Link></li>
+          <li><Link to="/about#contact">Contact us</Link></li>
+          <li><Link to="/about#policies">Privacy Policy</Link></li>
+          <li><Link to="/about#policies">Terms & Conditions</Link></li>
+        </ul>
+        <ul className="footer-links">
+          <li><a href="mailto:hello@santalum.shop">hello@santalum.shop</a></li>
+          <li>© 2026 Santalum</li>
+        </ul>
+        <div className="footer-end">
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="footer-ig">
+            <InstagramIcon width={20} height={20} />
+          </a>
+          {notice && (
+            <aside className="notice-card" aria-label="Announcement">
+              <div>
+                <strong>New harvest is here!</strong>
+                <p>Our sandalwood oil has finished curing. Hand-carved pieces are made to order and ship in 5–7 days.</p>
+              </div>
+              <button className="notice-close" onClick={close} aria-label="Dismiss announcement">
+                <PlusIcon width={22} height={22} />
+              </button>
+            </aside>
+          )}
         </div>
-        <div>
-          <p className="label">Shop</p>
-          <ul>
-            <li><Link to="/shop">All pieces</Link></li>
-            <li><Link to="/rituals">Rituals</Link></li>
-            <li><Link to="/gift-box">Gift box</Link></li>
-            <li><Link to="/wishlist">Wishlist</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="label">Help</p>
-          <ul>
-            <li><Link to="/about#contact">Contact us</Link></li>
-            <li><Link to="/about#policies">Shipping & returns</Link></li>
-            <li><Link to="/about#policies">Privacy & terms</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="label">Contact</p>
-          <ul>
-            <li><a href="mailto:hello@santalum.shop">hello@santalum.shop</a></li>
-            <li>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="with-icon">
-                <InstagramIcon /> Instagram
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="container footer-bottom">
-        <span>© 2026 Santalum</span>
-        <span>Prices in INR, taxes included</span>
       </div>
     </footer>
   )
@@ -153,7 +156,7 @@ function CartDrawer() {
       <aside className="drawer" role="dialog" aria-modal="true" aria-label="Basket">
         <div className="drawer-head">
           <h2>Basket <span className="muted">({count})</span></h2>
-          <button className="icon-btn" onClick={() => setDrawerOpen(false)} aria-label="Close basket">
+          <button className="pill-icon" onClick={() => setDrawerOpen(false)} aria-label="Close basket">
             <CloseIcon />
           </button>
         </div>
@@ -260,7 +263,7 @@ function SearchOverlay() {
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && results[0] && go(results[0].slug)}
           />
-          <button className="icon-btn" onClick={() => setSearchOpen(false)} aria-label="Close search"><CloseIcon /></button>
+          <button className="pill-icon" onClick={() => setSearchOpen(false)} aria-label="Close search"><CloseIcon /></button>
         </div>
         <p className="label">{q ? `${results.length} results` : 'Popular'}</p>
         <div className="search-results">

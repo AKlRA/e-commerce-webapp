@@ -1,52 +1,47 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
 import type { Product, Setup } from '../data/products'
 import { formatINR, products, setupPrice, setups } from '../data/products'
 import Photo from './Photo'
-import { ArrowIcon, HeartIcon, StarIcon } from './Icons'
+import { ArrowIcon, BagIcon, HeartIcon, PlusIcon, StarIcon } from './Icons'
 
+/** Shop tile: rounded image, name and price underneath. */
 export function ProductCard({ p }: { p: Product }) {
   const { addToCart, isWished, toggleWish, notify } = useStore()
   const wished = isWished(p.slug)
   return (
-    <article className="card">
-      <div className="card-media">
+    <article className="tile">
+      <div className="tile-media">
         <Link to={`/product/${p.slug}`} tabIndex={-1} aria-hidden="true">
           <Photo src={p.image} alt="" />
         </Link>
-        {p.badge && <span className="badge">{p.badge}</span>}
+        {p.badge && <span className="tile-badge">{p.badge}</span>}
         <button
-          className={`wish ${wished ? 'on' : ''}`}
+          className={`tile-wish ${wished ? 'on' : ''}`}
           onClick={() => toggleWish(p.slug)}
           aria-label={wished ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`}
           aria-pressed={wished}
         >
-          <HeartIcon filled={wished} width={18} />
+          <HeartIcon filled={wished} width={15} />
         </button>
-      </div>
-      <div className="card-body">
-        <div>
-          <p className="card-cat">{p.category}</p>
-          <h3 className="card-name"><Link to={`/product/${p.slug}`}>{p.name}</Link></h3>
-          <p className="card-price">
-            {p.options.length > 1 && <span className="muted">From </span>}
-            {formatINR(p.price)}
-            {p.compareAt && <s>{formatINR(p.compareAt)}</s>}
-          </p>
-        </div>
         <button
-          className="card-add"
+          className="tile-add"
           onClick={() => {
             addToCart(p.slug, p.options[0].label)
             notify(`${p.name} added to basket`)
           }}
           aria-label={`Add ${p.name} (${p.options[0].label}) to basket`}
         >
-          Add
+          <PlusIcon width={16} />
         </button>
       </div>
+      <h3 className="tile-name"><Link to={`/product/${p.slug}`}>{p.name}</Link></h3>
+      <p className="tile-price">
+        {formatINR(p.price)}
+        {p.compareAt && <s>{formatINR(p.compareAt)}</s>}
+      </p>
     </article>
   )
 }
@@ -54,77 +49,90 @@ export function ProductCard({ p }: { p: Product }) {
 export function Rating({ p }: { p: Product }) {
   return (
     <span className="rating">
-      <StarIcon width={14} aria-hidden /> {p.rating}
+      <StarIcon width={13} aria-hidden /> {p.rating}
       <span className="muted">({p.reviews} reviews)</span>
     </span>
   )
 }
 
-export function SetupCard({ s }: { s: Setup }) {
-  const { price } = setupPrice(s)
+/** The white chip that sits on setup photos: icon, name, kind, round arrow button. */
+export function SetupChip({ s }: { s: Setup }) {
   return (
-    <Link to={`/rituals/${s.slug}`} className="setup-card">
-      <div className="setup-media">
-        <Photo src={s.image} alt="" />
-      </div>
-      <div className="setup-meta">
-        <div>
-          <h3>{s.name}</h3>
-          <p className="muted small">{s.items.length} pieces · {formatINR(price)}</p>
-        </div>
-        <span className="arrow-btn" aria-hidden="true"><ArrowIcon width={18} /></span>
-      </div>
+    <span className="setup-chip">
+      <span className="setup-chip-text">
+        <BagIcon width={13} aria-hidden />
+        <b>{s.name}</b>
+        <span>{s.kind} · {formatINR(setupPrice(s).price)}</span>
+      </span>
+      <span className="square-btn" aria-hidden="true"><ArrowIcon width={16} /></span>
+    </span>
+  )
+}
+
+export function SetupCard({ s }: { s: Setup }) {
+  return (
+    <Link to={`/rituals/${s.slug}`} className="setup-card" aria-label={`${s.name} setup`}>
+      <Photo src={s.image} alt="" />
+      <SetupChip s={s} />
     </Link>
   )
 }
 
-export function ContextSection({ title = 'See it in a ritual', exclude }: { title?: string; exclude?: string }) {
+/** "Curated setups": centred carousel with faded neighbours, as on the reference site. */
+export function ContextSection({ title = 'Curated setups', exclude }: { title?: string; exclude?: string }) {
+  const list = setups.filter((s) => s.slug !== exclude)
+  const [i, setI] = useState(Math.floor(list.length / 2))
+  const go = (d: number) => setI((x) => (x + d + list.length) % list.length)
   return (
-    <section className="section">
+    <section className="section center">
       <div className="container">
-        <div className="section-head">
-          <div>
-            <h2 className="h2">{title}</h2>
-            <p className="muted measure">
-              Pieces chosen to be used together: a morning puja, a slow bath, an heirloom gift. Bundled at a gentler price.
-            </p>
-          </div>
-          <Link to="/rituals" className="text-link">See all rituals</Link>
+        <h2 className="h2">{title}</h2>
+        <p className="sub">
+          Our setups are inspired by rituals that last: a morning puja, a slow bath, an heirloom gift. Take one as it is,
+          or make it your own.
+        </p>
+      </div>
+      <div className="carousel" style={{ ['--i' as string]: i, ['--n' as string]: list.length }}>
+        <div className="carousel-track">
+          {list.map((s, k) => (
+            <div key={s.slug} className={`carousel-slide ${k === i ? 'on' : ''}`} aria-hidden={k !== i} inert={k !== i}>
+              <SetupCard s={s} />
+              {k === i && list.length > 1 && (
+                <>
+                  <button className="car-arrow left" onClick={() => go(-1)} aria-label="Previous setup"><ArrowIcon width={14} style={{ transform: 'rotate(180deg)' }} /></button>
+                  <button className="car-arrow right" onClick={() => go(1)} aria-label="Next setup"><ArrowIcon width={14} /></button>
+                </>
+              )}
+            </div>
+          ))}
         </div>
-        <div className="setup-grid">
-          {setups.filter((s) => s.slug !== exclude).map((s) => <SetupCard key={s.slug} s={s} />)}
-        </div>
+      </div>
+      <div className="dots" role="tablist" aria-label="Setups">
+        {list.map((s, k) => (
+          <button key={s.slug} role="tab" aria-selected={k === i} aria-label={s.name} className={k === i ? 'on' : ''} onClick={() => setI(k)} />
+        ))}
       </div>
     </section>
   )
 }
 
 export function BuildSection() {
-  const track = useRef<HTMLDivElement>(null)
-  const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 300, behavior: 'smooth' })
   return (
-    <section className="section band">
-      <div className="container section-head">
-        <div>
-          <h2 className="h2">Build your own</h2>
-          <p className="muted measure">Fill a gift box piece by piece, or add one element to a ritual you already love.</p>
-        </div>
-        <div className="carousel-ctrl">
-          <button className="icon-btn bordered" onClick={() => scroll(-1)} aria-label="Scroll back"><ArrowIcon style={{ transform: 'rotate(180deg)' }} /></button>
-          <button className="icon-btn bordered" onClick={() => scroll(1)} aria-label="Scroll forward"><ArrowIcon /></button>
-        </div>
+    <section className="build-band">
+      <div className="center">
+        <h2 className="h2">Build your own</h2>
+        <p className="sub">Assemble a gift box piece by piece, or add one element to a ritual you already love.</p>
       </div>
-      <div className="build-track" ref={track}>
+      <div className="build-track">
         {products.map((p) => (
           <Link key={p.slug} to={`/product/${p.slug}`} className="build-item">
-            <div className="build-media"><Photo src={p.image} alt="" /></div>
-            <span className="build-name">{p.name}</span>
-            <span className="muted small">{formatINR(p.price)}</span>
+            <Photo src={p.image} alt="" />
+            <span className="hl-pill">{p.name.replace('Sandalwood ', '').replace('Chandan ', '')}</span>
           </Link>
         ))}
       </div>
-      <div className="container">
-        <Link to="/gift-box" className="btn btn-outline">Start a gift box</Link>
+      <div className="center">
+        <Link to="/gift-box" className="pill-link">Start a gift box</Link>
       </div>
     </section>
   )
@@ -139,9 +147,10 @@ export function Features() {
   return (
     <section className="section">
       <div className="container features">
+        <p className="mono">Feature list</p>
         {items.map(([n, t, d]) => (
           <div key={n} className="feature">
-            <span className="feature-num">{n}</span>
+            <span className="mono">{n}</span>
             <h3>{t}</h3>
             <p className="muted">{d}</p>
           </div>
@@ -163,26 +172,20 @@ export function Newsletter() {
     } else setErr('Enter a valid email address')
   }
   return (
-    <section className="section">
+    <section className="section center">
       <div className="container newsletter">
-        <div>
-          <h2 className="h2">Stay in the know and get 10% off</h2>
-          <p className="muted">Harvest notes, artisan stories and first access to limited carvings. One email a month.</p>
-        </div>
+        <h2 className="h2">Stay in the know and get 10% off.</h2>
+        <p className="sub">Harvest notes, artisan stories and first access to limited carvings. One email a month.</p>
         {done ? (
-          <p className="code-reveal" role="status">
-            You’re subscribed. Use <b>SANTALUM10</b> at checkout.
-          </p>
+          <p className="hl-note" role="status">You’re subscribed. Use <b>SANTALUM10</b> at checkout.</p>
         ) : (
-          <form onSubmit={submit} className="newsletter-form" noValidate>
-            <label htmlFor="nl-email" className="label">Email address</label>
-            <div className="underline-field">
-              <input id="nl-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!err} aria-describedby={err ? 'nl-err' : undefined} />
-              <button className="text-btn">Subscribe <ArrowIcon width={16} /></button>
-            </div>
-            {err && <p id="nl-err" className="field-error">{err}</p>}
+          <form onSubmit={submit} className="pill-form" noValidate>
+            <label htmlFor="nl-email" className="sr-only">Email address</label>
+            <input id="nl-email" type="email" autoComplete="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!err} aria-describedby={err ? 'nl-err' : undefined} />
+            <button className="btn">Subscribe</button>
           </form>
         )}
+        {err && <p id="nl-err" className="field-error">{err}</p>}
       </div>
     </section>
   )

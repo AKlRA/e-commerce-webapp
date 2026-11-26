@@ -74,8 +74,9 @@ export function Wishlist() {
 export function About() {
   return (
     <>
-      <section className="hero about-hero">
-        <div className="hero-copy">
+      <section className="section">
+        <div className="container about-hero">
+        <div className="about-copy">
           <p className="label">About</p>
           <h1 className="display">We keep an old fragrance honest</h1>
           <p className="lede">
@@ -83,7 +84,8 @@ export function About() {
             Santalum album became rare and fakes became common, we set out to sell only wood with a paper trail.
           </p>
         </div>
-        <div className="hero-media"><Photo src="/images/chips.webp" alt="Split heartwood showing the grain" eager /></div>
+        <div className="about-media"><Photo src="/images/chips.webp" alt="Split heartwood showing the grain" eager /></div>
+        </div>
       </section>
       <section className="section">
         <div className="container two-col">
