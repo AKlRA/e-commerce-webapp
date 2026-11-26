@@ -5,6 +5,7 @@ import Photo from '../components/Photo'
 import { LockIcon, PinIcon, TruckIcon } from '../components/Icons'
 import { useStore } from '../context/StoreContext'
 import { formatINR, getProduct } from '../data/products'
+import { BRAND, WELCOME_CODE } from '../brand'
 
 const STATES = ['Karnataka', 'Kerala', 'Tamil Nadu', 'Maharashtra', 'Delhi', 'Telangana', 'West Bengal', 'Gujarat', 'Other']
 type Method = 'standard' | 'express' | 'pickup'
@@ -120,7 +121,7 @@ export default function Checkout() {
             <div className="pickup-card">
               <PinIcon />
               <div>
-                <b>Santalum Workshop</b>
+                <b>{BRAND} Workshop</b>
                 <p className="small muted">Workshop address · Mon–Sat, 10am–7pm · Usually ready in 24 hours</p>
               </div>
               <b>Free</b>
@@ -206,7 +207,7 @@ export default function Checkout() {
               className="inline-form"
               onSubmit={(e) => {
                 e.preventDefault()
-                setCodeErr(applyCode(code) ? '' : 'That code isn’t valid. Try SANTALUM10.')
+                setCodeErr(applyCode(code) ? '' : `That code isn’t valid. Try ${WELCOME_CODE}.`)
               }}
             >
               <input className="input" placeholder="Discount code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Discount code" />

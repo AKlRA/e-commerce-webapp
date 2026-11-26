@@ -1,3 +1,5 @@
+import { WELCOME_CODE } from '../brand'
+
 export type Category = 'Raw Wood' | 'Oils & Attars' | 'Incense' | 'Rituals' | 'Craft' | 'Self-care'
 
 export interface Option {
@@ -36,16 +38,16 @@ export const products: Product[] = [
   {
     slug: 'mysore-sandalwood-billet',
     name: 'Mysore Sandalwood Billet',
-    tagline: 'Heartwood of Santalum album',
+    tagline: 'Aged Indian sandalwood heartwood',
     category: 'Raw Wood',
     price: 2400,
     rating: 4.9,
     reviews: 128,
     badge: 'Bestseller',
     description:
-      'A hand-dressed billet of aged Santalum album heartwood, sourced from government-auctioned lots in Karnataka. Rub against a wet chandan stone for the purest paste, or simply keep it in a drawer to scent linen for decades.',
+      'A hand-dressed billet of aged Indian sandalwood heartwood, sourced from government-auctioned lots in Karnataka. Rub against a wet chandan stone for the purest paste, or simply keep it in a drawer to scent linen for decades.',
     specs: [
-      ['Species', 'Santalum album (Indian sandalwood)'],
+      ['Species', 'Indian sandalwood'],
       ['Origin', 'Mysore, Karnataka'],
       ['Oil content', '≥ 4.5%'],
       ['Tree age', '30+ years'],
@@ -123,7 +125,7 @@ export const products: Product[] = [
     description:
       'Finely milled from 100% sandalwood heartwood — no fillers, no fragrance added. Mix with rose water for a cooling face pack, or offer in puja.',
     specs: [
-      ['Ingredients', '100% Santalum album'],
+      ['Ingredients', '100% Indian sandalwood'],
       ['Mesh', '200 (ultra fine)'],
       ['Packaging', 'Glass jar, sheesham lid'],
     ],
@@ -349,7 +351,7 @@ export const formatINR = (n: number) =>
   '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 })
 
 export const DISCOUNT_CODES: Record<string, number> = {
-  SANTALUM10: 0.1,
+  [WELCOME_CODE]: 0.1,
   CHANDAN15: 0.15,
 }
 

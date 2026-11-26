@@ -9,7 +9,7 @@ const read = (p) => readFileSync(join(dir, p.replace(/^\.\//, '')), 'utf8')
 
 const css = [...html.matchAll(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g)].map((m) => read(m[1])).join('\n')
 const js = [...html.matchAll(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g)].map((m) => read(m[1])).join('\n')
-const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? 'Santalum'
+const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? 'Euodia'
 
 const page = `<title>${title}</title>
 <meta name="description" content="Sandalwood and woodcraft store template.">
@@ -21,5 +21,5 @@ ${css}
 ${js.replace(/<\/script/gi, '<\\/script')}
 </script>
 `
-writeFileSync(join(dir, 'santalum.html'), page)
-console.log(`Wrote ${join(dir, 'santalum.html')} (${(page.length / 1024).toFixed(0)} KB)`)
+writeFileSync(join(dir, 'euodia.html'), page)
+console.log(`Wrote ${join(dir, 'euodia.html')} (${(page.length / 1024).toFixed(0)} KB)`)

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Photo from '../components/Photo'
 import { BuildSection, ContextSection, Features, Newsletter, ProductCard } from '../components/Sections'
 import { formatINR, getProduct, products, setupPrice, setups } from '../data/products'
+import { BRAND, BRAND_EMAIL } from '../brand'
 
 export default function Home() {
   return (
@@ -9,7 +10,7 @@ export default function Home() {
       <section className="hero">
         <Photo src="/images/diffuser.webp" alt="" eager focus="50% 60%" />
         <div className="hero-mark">
-          <h1 className="hero-word">Santalum</h1>
+          <h1 className="hero-word">{BRAND}</h1>
           <p className="hero-tag">Add a little forest to your space</p>
         </div>
       </section>
@@ -80,7 +81,7 @@ export default function Home() {
       <section className="section center closing">
         <div className="container">
           <h2 className="h1">Add a little forest to your home</h2>
-          <p className="sub">Questions about sourcing or bulk orders? hello@santalum.shop</p>
+          <p className="sub">Questions about sourcing or bulk orders? {BRAND_EMAIL}</p>
         </div>
       </section>
     </>

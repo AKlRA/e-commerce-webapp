@@ -3,6 +3,7 @@ import Photo from '../components/Photo'
 import { CheckIcon } from '../components/Icons'
 import { useStore } from '../context/StoreContext'
 import { formatINR, getProduct, products, ROSEWOOD, SANDAL, TEAK } from '../data/products'
+import { BRAND } from '../brand'
 
 const BOXES = [
   { id: 'small', label: 'Small', slots: 2, price: 250, desc: '2 pieces · 20 × 14 cm' },
@@ -136,7 +137,7 @@ export default function GiftBox() {
 
           <aside className="builder-preview" aria-label="Your box">
             <div className="box-preview" style={{ ['--box' as string]: wood.tint }}>
-              <div className="box-lid">{engrave || 'Santalum'}</div>
+              <div className="box-lid">{engrave || BRAND}</div>
               <div className="box-slots" style={{ gridTemplateColumns: `repeat(${box.slots === 6 ? 3 : 2}, 1fr)` }}>
                 {Array.from({ length: box.slots }, (_, i) => {
                   const p = picked[i] ? getProduct(picked[i]) : null

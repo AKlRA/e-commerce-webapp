@@ -6,6 +6,7 @@ import type { Product, Setup } from '../data/products'
 import { formatINR, products, setupPrice, setups } from '../data/products'
 import Photo from './Photo'
 import { ArrowIcon, BagIcon, HeartIcon, PlusIcon, StarIcon } from './Icons'
+import { WELCOME_CODE } from '../brand'
 
 /** Shop tile: rounded image, name and price underneath. */
 export function ProductCard({ p }: { p: Product }) {
@@ -177,7 +178,7 @@ export function Newsletter() {
         <h2 className="h2">Stay in the know and get 10% off.</h2>
         <p className="sub">Harvest notes, artisan stories and first access to limited carvings. One email a month.</p>
         {done ? (
-          <p className="hl-note" role="status">You’re subscribed. Use <b>SANTALUM10</b> at checkout.</p>
+          <p className="hl-note" role="status">You’re subscribed. Use <b>{WELCOME_CODE}</b> at checkout.</p>
         ) : (
           <form onSubmit={submit} className="pill-form" noValidate>
             <label htmlFor="nl-email" className="sr-only">Email address</label>

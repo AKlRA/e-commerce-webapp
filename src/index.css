@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap');
 
 /*
-  Santalum — design language modelled on unito.shop:
+  Euodia — design language modelled on unito.shop:
   geometric grotesk at medium weight, 11px mono labels, soft 14px tiles, pill controls,
   a big rounded "build" band, khaki footer with a highlight notice card.
-  Colours are Santalum's own wood/stone palette. Tokens: design-system/santalum/MASTER.md
+  Colours are Euodia's own wood/stone palette. Tokens: design-system/euodia/MASTER.md
 */
 :root {
   --bg: #f7f4ef;

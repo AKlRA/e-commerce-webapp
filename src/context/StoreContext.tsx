@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { BRAND_KEY, ORDER_PREFIX } from '../brand'
 import { DISCOUNT_CODES, FREE_SHIPPING_OVER, getProduct } from '../data/products'
 
 export interface CartLine {
@@ -67,25 +68,25 @@ function save(key: string, value: unknown) {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<CartLine[]>(() => load('santalum.cart', []))
-  const [wishlist, setWishlist] = useState<string[]>(() => load('santalum.wish', []))
-  const [discountCode, setDiscountCode] = useState<string | null>(() => load('santalum.code', null))
-  const [lastOrder, setLastOrder] = useState<Order | null>(() => load('santalum.order', null))
+  const [cart, setCart] = useState<CartLine[]>(() => load(`${BRAND_KEY}.cart`, []))
+  const [wishlist, setWishlist] = useState<string[]>(() => load(`${BRAND_KEY}.wish`, []))
+  const [discountCode, setDiscountCode] = useState<string | null>(() => load(`${BRAND_KEY}.code`, null))
+  const [lastOrder, setLastOrder] = useState<Order | null>(() => load(`${BRAND_KEY}.order`, null))
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
-    save('santalum.cart', cart)
+    save(`${BRAND_KEY}.cart`, cart)
   }, [cart])
   useEffect(() => {
-    save('santalum.wish', wishlist)
+    save(`${BRAND_KEY}.wish`, wishlist)
   }, [wishlist])
   useEffect(() => {
-    save('santalum.code', discountCode)
+    save(`${BRAND_KEY}.code`, discountCode)
   }, [discountCode])
   useEffect(() => {
-    save('santalum.order', lastOrder)
+    save(`${BRAND_KEY}.order`, lastOrder)
   }, [lastOrder])
 
   const toastTimer = useRef<number | undefined>(undefined)
@@ -143,7 +144,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const order: Order = {
       ...o,
       lines: cart,
-      id: 'SA-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      id: ORDER_PREFIX + Math.random().toString(36).slice(2, 8).toUpperCase(),
       placedAt: new Date().toISOString(),
     }
     setLastOrder(order)

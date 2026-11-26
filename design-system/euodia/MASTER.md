@@ -1,13 +1,13 @@
-# Santalum: design system (master)
+# Euodia: design system (master)
 
 **Design language:** modelled on [unito.shop](https://unito.shop): its type, shapes, components and layout.
-**Colours and content:** Santalum's own wood and stone palette, photography and copy.
+**Colours and content:** Euodia's own wood and stone palette, photography and copy.
 
 Measurements were taken from unito.shop's published CSS (Framer export): fonts, sizes, radii and colours. Font and accessibility choices were checked with the `ui-ux-pro-max` skill in `.claude/skills/ui-ux-pro-max`.
 
 ## Typography
 
-| Role | Reference (Unito) | Santalum | Why |
+| Role | Reference (Unito) | Euodia | Why |
 | --- | --- | --- | --- |
 | Headings & UI | Roobert Medium 500 | **Host Grotesk** 500 | Roobert is a paid font. Host Grotesk was the closest free geometric grotesque in a side-by-side render (`search.py "geometric grotesk quirky medium" --domain google-fonts`). |
 | Labels | Azeret Mono 11px, 0.04em tracking | **Azeret Mono** 11px, 0.04em | Same font (free on Google Fonts) |
@@ -23,7 +23,7 @@ Weights are only 400 and 500 (600 for the wordmark and hero word). Headings sit 
 - Dark rounded-square arrow button (36px, 10px radius) inside the white setup chip
 - Round dark "+" add button on product tiles
 
-## Colour tokens (Santalum palette mapped onto Unito's roles)
+## Colour tokens (Euodia palette mapped onto Unito's roles)
 
 | Unito role | Token | Hex |
 | --- | --- | --- |

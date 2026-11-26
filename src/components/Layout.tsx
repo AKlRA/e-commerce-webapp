@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext'
 import { FREE_SHIPPING_OVER, formatINR, getProduct, products } from '../data/products'
 import Photo from './Photo'
 import { BagIcon, CloseIcon, HeartIcon, InstagramIcon, LeafMark, MenuIcon, MinusIcon, PlusIcon, SearchIcon } from './Icons'
+import { BRAND, BRAND_EMAIL, BRAND_KEY } from '../brand'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -29,8 +30,8 @@ export default function Layout() {
 
 function Wordmark() {
   return (
-    <Link to="/" className="wordmark" aria-label="Santalum home">
-      Santalum
+    <Link to="/" className="wordmark" aria-label={`${BRAND} home`}>
+      {BRAND}
     </Link>
   )
 }
@@ -88,7 +89,7 @@ function CheckoutHeader() {
 function Footer() {
   const [notice, setNotice] = useState(() => {
     try {
-      return localStorage.getItem('santalum.notice') !== 'closed'
+      return localStorage.getItem(`${BRAND_KEY}.notice`) !== 'closed'
     } catch {
       return true
     }
@@ -96,7 +97,7 @@ function Footer() {
   const close = () => {
     setNotice(false)
     try {
-      localStorage.setItem('santalum.notice', 'closed')
+      localStorage.setItem(`${BRAND_KEY}.notice`, 'closed')
     } catch {
       /* storage unavailable */
     }
@@ -114,8 +115,8 @@ function Footer() {
           <li><Link to="/about#policies">Terms & Conditions</Link></li>
         </ul>
         <ul className="footer-links">
-          <li><a href="mailto:hello@santalum.shop">hello@santalum.shop</a></li>
-          <li>© 2026 Santalum</li>
+          <li><a href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a></li>
+          <li>© 2026 {BRAND}</li>
         </ul>
         <div className="footer-end">
           <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="footer-ig">

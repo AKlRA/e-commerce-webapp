@@ -4,6 +4,7 @@ import { CheckIcon } from '../components/Icons'
 import { Features, Newsletter, ProductCard } from '../components/Sections'
 import { useStore } from '../context/StoreContext'
 import { formatINR, getProduct, products } from '../data/products'
+import { BRAND, BRAND_EMAIL } from '../brand'
 
 export function OrderConfirmed() {
   const { lastOrder } = useStore()
@@ -80,8 +81,8 @@ export function About() {
           <p className="label">About</p>
           <h1 className="display">We keep an old fragrance honest</h1>
           <p className="lede">
-            Santalum began in a small workshop where families had carved sandalwood for generations. As genuine
-            Santalum album became rare and fakes became common, we set out to sell only wood with a paper trail.
+            {BRAND} began in a small workshop where families had carved sandalwood for generations. As genuine
+            Indian sandalwood became rare and fakes became common, we set out to sell only wood with a paper trail.
           </p>
         </div>
         <div className="about-media"><Photo src="/images/chips.webp" alt="Split heartwood showing the grain" eager /></div>
@@ -104,7 +105,7 @@ export function About() {
           <div>
             <h2 className="h2">Contact</h2>
             <p className="muted">Workshop and pickup: your workshop address here</p>
-            <p><a className="text-link" href="mailto:hello@santalum.shop">hello@santalum.shop</a> · +91 00000 00000</p>
+            <p><a className="text-link" href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a> · +91 00000 00000</p>
             <p className="muted small">Monday to Saturday, 10am–7pm IST. Bulk, temple and corporate gifting orders welcome.</p>
           </div>
           <div id="policies">
