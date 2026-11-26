@@ -75,7 +75,7 @@ export default function Checkout() {
       total,
       email: f.email,
       name: `${f.first} ${f.last}`,
-      method: effMethod === 'pickup' ? 'Pickup · Mysuru workshop' : effMethod === 'express' ? 'Express · 1–2 days' : 'Standard · 4–6 days',
+      method: effMethod === 'pickup' ? 'Pickup · Workshop' : effMethod === 'express' ? 'Express · 1–2 days' : 'Standard · 4–6 days',
     })
     navigate('/order-confirmed')
   }
@@ -126,8 +126,8 @@ export default function Checkout() {
             <div className="pickup-card">
               <PinIcon />
               <div>
-                <b>Nayanaa Workshop, Mysuru</b>
-                <p className="small muted">12, Sayyaji Rao Road, Devaraja Mohalla · Mon–Sat, 10am–7pm · Usually ready in 24 hours</p>
+                <b>Santalum Workshop</b>
+                <p className="small muted">Workshop address · Mon–Sat, 10am–7pm · Usually ready in 24 hours</p>
               </div>
               <b>Free</b>
             </div>
@@ -212,7 +212,7 @@ export default function Checkout() {
               className="inline-form"
               onSubmit={(e) => {
                 e.preventDefault()
-                setCodeErr(applyCode(code) ? '' : 'That code isn’t valid. Try NAYANAA10.')
+                setCodeErr(applyCode(code) ? '' : 'That code isn’t valid. Try SANTALUM10.')
               }}
             >
               <input className="input" placeholder="Discount code" value={code} onChange={(e) => setCode(e.target.value)} aria-label="Discount code" />

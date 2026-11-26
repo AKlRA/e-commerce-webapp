@@ -147,12 +147,12 @@ export function Features() {
   const items = [
     ['001', 'Legally sourced', 'Every gram traced to Karnataka Forest Department auctions. We publish lot numbers on request.'],
     ['002', 'Ages beautifully', 'Sandalwood holds its fragrance for decades. Our pieces are finished in beeswax, never lacquer.'],
-    ['003', 'Made by hand', 'Carvers, rollers and distillers from Mysuru’s artisan families — paid fairly, credited by name.'],
+    ['003', 'Made by hand', 'Carvers, rollers and distillers from traditional artisan families — paid fairly, credited by name.'],
   ]
   return (
     <section className="section">
       <div className="container features">
-        <p className="eyebrow">Why Nayanaa</p>
+        <p className="eyebrow">Why Santalum</p>
         {items.map(([n, t, d]) => (
           <div key={n} className="feature">
             <span className="feature-num">{n}</span>
@@ -181,7 +181,7 @@ export function Newsletter() {
         </div>
         {done ? (
           <p className="code-reveal">
-            Welcome to the grove. Use <b>NAYANAA10</b> at checkout.
+            Welcome to the grove. Use <b>SANTALUM10</b> at checkout.
           </p>
         ) : (
           <form onSubmit={submit} className="inline-form">

@@ -127,7 +127,7 @@ export default function GiftBox() {
 
         <aside className="builder-preview">
           <div className="box-preview" style={{ ['--box' as string]: wood.tint }}>
-            <div className="box-lid">{engrave || 'NAYANAA'}</div>
+            <div className="box-lid">{engrave || 'SANTALUM'}</div>
             <div className="box-slots" style={{ gridTemplateColumns: `repeat(${box.slots > 2 ? (box.slots === 4 ? 2 : 3) : 2}, 1fr)` }}>
               {Array.from({ length: box.slots }, (_, i) => {
                 const p = picked[i] ? getProduct(picked[i]) : null

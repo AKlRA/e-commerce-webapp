@@ -150,7 +150,7 @@ function renderKind(kind: ArtKind, c: C) {
           <rect x="160" y="196" width="80" height="70" rx="3" fill="#f4ead8" />
           <text x="200" y="226" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="15" fill="#3b2a1e">Chandan</text>
           <line x1="175" y1="236" x2="225" y2="236" stroke="#c99a6b" />
-          <text x="200" y="252" textAnchor="middle" fontFamily="sans-serif" fontSize="8" letterSpacing="2" fill="#7a5a3e">NAYANAA</text>
+          <text x="200" y="252" textAnchor="middle" fontFamily="sans-serif" fontSize="8" letterSpacing="2" fill="#7a5a3e">SANTALUM</text>
           <rect x="160" y="150" width="6" height="140" rx="3" fill="#fff" opacity="0.25" />
         </g>
       )

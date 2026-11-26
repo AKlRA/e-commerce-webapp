@@ -96,7 +96,7 @@ function ProductView({ slug }: { slug: string }) {
                 <HeartIcon filled={isWished(p.slug)} />
               </button>
             </div>
-            <p className="ship-note small"><TruckIcon /> Free shipping over ₹2,500 · Dispatched from Mysuru in 1–2 days</p>
+            <p className="ship-note small"><TruckIcon /> Free shipping over ₹2,500 · Dispatched in 1–2 days</p>
 
             <div className="tabs">
               <div className="tab-list" role="tablist">
@@ -109,7 +109,7 @@ function ProductView({ slug }: { slug: string }) {
               <div className="tab-panel small muted" role="tabpanel">
                 {tab === 'details' && <p>{p.tagline}. Every piece is unique; grain and colour vary naturally, and the fragrance deepens over the first few months.</p>}
                 {tab === 'care' && <p>Keep away from direct sun and damp. Wipe wooden pieces with a dry cotton cloth and, once a year, a drop of sandalwood or coconut oil.</p>}
-                {tab === 'shipping' && <p>Standard (4–6 days) is free over ₹2,500, otherwise ₹120. Express (1–2 days) ₹250. Free pickup from our Mysuru workshop. 14-day returns on unused items.</p>}
+                {tab === 'shipping' && <p>Standard (4–6 days) is free over ₹2,500, otherwise ₹120. Express (1–2 days) ₹250. Free pickup from our workshop. 14-day returns on unused items.</p>}
               </div>
             </div>
           </div>

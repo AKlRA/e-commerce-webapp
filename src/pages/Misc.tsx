@@ -25,7 +25,7 @@ export function OrderConfirmed() {
         <h1 className="display small">Thank you, {lastOrder.name.split(' ')[0]}.</h1>
         <p className="lede">
           A confirmation is on its way to <b>{lastOrder.email}</b>. We’ll wrap your pieces in cotton and send tracking
-          once they leave Mysuru.
+          once they leave the workshop.
         </p>
         <div className="summary confirm-summary">
           {lastOrder.lines.map((l) => {
@@ -74,11 +74,11 @@ export function About() {
     <>
       <section className="section">
         <div className="container about-hero">
-          <p className="eyebrow">About Nayanaa</p>
+          <p className="eyebrow">About Santalum</p>
           <h1 className="display">We keep an old fragrance honest.</h1>
           <div className="about-cols">
             <p className="lede">
-              Nayanaa began in a small Mysuru workshop where three families had carved sandalwood for generations. As
+              Santalum began in a small workshop where families had carved sandalwood for generations. As
               genuine Santalum album became rare — and fakes became common — we set out to build a store that only sells
               wood with a paper trail.
             </p>
@@ -102,8 +102,8 @@ export function About() {
         <div className="container two-col">
           <div>
             <h2 className="h2">Contact</h2>
-            <p className="muted">Workshop & pickup: 12, Sayyaji Rao Road, Devaraja Mohalla, Mysuru 570001</p>
-            <p><a href="mailto:hello@nayanaa.in">hello@nayanaa.in</a> · +91 98450 00000</p>
+            <p className="muted">Workshop & pickup: your workshop address here</p>
+            <p><a href="mailto:hello@santalum.shop">hello@santalum.shop</a> · +91 00000 00000</p>
             <p className="muted small">Mon–Sat, 10am–7pm IST. Bulk, temple and corporate gifting orders welcome.</p>
           </div>
           <div id="policies">

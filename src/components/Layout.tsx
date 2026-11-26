@@ -28,8 +28,8 @@ export default function Layout() {
 
 function Wordmark() {
   return (
-    <Link to="/" className="wordmark" aria-label="Nayanaa home">
-      NAYANAA
+    <Link to="/" className="wordmark" aria-label="Santalum home">
+      SANTALUM
     </Link>
   )
 }
@@ -87,7 +87,7 @@ function CheckoutHeader() {
 function Footer() {
   const [notice, setNotice] = useState(() => {
     try {
-      return localStorage.getItem('nayanaa.notice') !== 'closed'
+      return localStorage.getItem('santalum.notice') !== 'closed'
     } catch {
       return true
     }
@@ -95,7 +95,7 @@ function Footer() {
   const close = () => {
     setNotice(false)
     try {
-      localStorage.setItem('nayanaa.notice', 'closed')
+      localStorage.setItem('santalum.notice', 'closed')
     } catch {
       /* ignore */
     }
@@ -112,8 +112,8 @@ function Footer() {
           <li><Link to="/about#policies">Privacy & Terms</Link></li>
         </ul>
         <ul className="footer-links">
-          <li><a href="mailto:hello@nayanaa.in">hello@nayanaa.in</a></li>
-          <li>Mysuru · Karnataka</li>
+          <li><a href="mailto:hello@santalum.shop">hello@santalum.shop</a></li>
+          <li>Handcrafted in India</li>
           <li>Legally sourced sandalwood</li>
         </ul>
         <a className="footer-ig" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -121,7 +121,7 @@ function Footer() {
         </a>
       </div>
       <div className="container footer-bottom">
-        <span>© 2026 Nayanaa Woodcraft</span>
+        <span>© 2026 Santalum Woodcraft</span>
         <span>Crafted slowly, shipped carefully.</span>
       </div>
       {notice && (

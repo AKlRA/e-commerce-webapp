@@ -56,7 +56,7 @@ export const MenuIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
 )
 
-/** The Nayanaa mark: a sandalwood leaf with a single growth ring. */
+/** The Santalum mark: a sandalwood leaf with a single growth ring. */
 export const LeafMark = (p: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 48 48" width={44} height={44} fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden {...p}>
     <path d="M24 4c10 8 14 18 0 40C10 22 14 12 24 4z" />

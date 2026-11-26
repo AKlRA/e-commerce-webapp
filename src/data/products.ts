@@ -111,12 +111,12 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 611,
     description:
-      'Rolled by a women’s collective in Mysuru using sandalwood powder, halmaddi resin and bamboo. Burns clean for 45 minutes with a soft, temple-like sillage.',
+      'Rolled by a women’s collective using sandalwood powder, halmaddi resin and bamboo. Burns clean for 45 minutes with a soft, temple-like sillage.',
     specs: [
       ['Sticks per box', '40'],
       ['Burn time', '≈ 45 min'],
       ['Binder', 'Natural halmaddi resin'],
-      ['Made by', 'Nayanaa Artisan Collective'],
+      ['Made by', 'Local artisan collective'],
     ],
     optionName: 'Blend',
     options: [
@@ -185,7 +185,7 @@ export const products: Product[] = [
     reviews: 58,
     badge: 'Handcarved',
     description:
-      'A lidded box carved by third-generation artisans of the Gudigar community, lined with raw silk. Each piece takes around 9 days and carries the maker’s mark underneath.',
+      'A lidded box carved by third-generation master carvers, lined with raw silk. Each piece takes around 9 days and carries the maker’s mark underneath.',
     specs: [
       ['Dimensions', '18 × 12 × 8 cm'],
       ['Lining', 'Raw silk'],
@@ -382,7 +382,7 @@ export const formatINR = (n: number) =>
   '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 })
 
 export const DISCOUNT_CODES: Record<string, number> = {
-  NAYANAA10: 0.1,
+  SANTALUM10: 0.1,
   CHANDAN15: 0.15,
 }
 

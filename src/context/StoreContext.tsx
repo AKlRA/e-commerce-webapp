@@ -67,25 +67,25 @@ function save(key: string, value: unknown) {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<CartLine[]>(() => load('nayanaa.cart', []))
-  const [wishlist, setWishlist] = useState<string[]>(() => load('nayanaa.wish', []))
-  const [discountCode, setDiscountCode] = useState<string | null>(() => load('nayanaa.code', null))
-  const [lastOrder, setLastOrder] = useState<Order | null>(() => load('nayanaa.order', null))
+  const [cart, setCart] = useState<CartLine[]>(() => load('santalum.cart', []))
+  const [wishlist, setWishlist] = useState<string[]>(() => load('santalum.wish', []))
+  const [discountCode, setDiscountCode] = useState<string | null>(() => load('santalum.code', null))
+  const [lastOrder, setLastOrder] = useState<Order | null>(() => load('santalum.order', null))
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
-    save('nayanaa.cart', cart)
+    save('santalum.cart', cart)
   }, [cart])
   useEffect(() => {
-    save('nayanaa.wish', wishlist)
+    save('santalum.wish', wishlist)
   }, [wishlist])
   useEffect(() => {
-    save('nayanaa.code', discountCode)
+    save('santalum.code', discountCode)
   }, [discountCode])
   useEffect(() => {
-    save('nayanaa.order', lastOrder)
+    save('santalum.order', lastOrder)
   }, [lastOrder])
 
   const notify = useCallback((msg: string) => {

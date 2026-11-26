@@ -10,12 +10,12 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Santalum album · Mysuru</p>
+            <p className="eyebrow">Santalum album · Heartwood</p>
             <h1 className="display">
               Fragrance carved from the <em>heart</em> of the forest.
             </h1>
             <p className="lede">
-              Heirloom sandalwood, oils and hand-carved pieces from Karnataka’s artisan families — legally sourced and
+              Heirloom sandalwood, oils and hand-carved pieces from traditional artisan families — legally sourced and
               made to be kept for a lifetime.
             </p>
             <div className="hero-ctas">
@@ -94,7 +94,7 @@ export default function Home() {
           <ol className="story-steps">
             <li><b>Harvest</b><span>Mature heartwood bought only at government auction, with lot numbers on file.</span></li>
             <li><b>Season</b><span>Billets rest for a full monsoon so the oils settle and the wood stops moving.</span></li>
-            <li><b>Craft</b><span>Carved, turned, rolled or distilled by hand in workshops around Mysuru.</span></li>
+            <li><b>Craft</b><span>Carved, turned, rolled or distilled by hand in small artisan workshops.</span></li>
             <li><b>Finish</b><span>Rubbed with beeswax and packed in cotton — no plastic, no lacquer.</span></li>
           </ol>
         </div>
@@ -103,9 +103,9 @@ export default function Home() {
       <section className="section">
         <div className="container testimonials">
           {[
-            ['“The billet perfumes my entire cupboard. My grandmother had one exactly like it.”', 'Lakshmi R., Bengaluru'],
-            ['“Cleanest agarbatti I’ve ever burned — no headache, just a soft temple smell.”', 'Arjun M., Pune'],
-            ['“Gifted the carved box at a wedding. Three people asked where it was from.”', 'Fatima S., Hyderabad'],
+            ['“The billet perfumes my entire cupboard. My grandmother had one exactly like it.”', 'Verified buyer'],
+            ['“Cleanest agarbatti I’ve ever burned — no headache, just a soft temple smell.”', 'Verified buyer'],
+            ['“Gifted the carved box at a wedding. Three people asked where it was from.”', 'Verified buyer'],
           ].map(([q, a]) => (
             <figure key={a}>
               <blockquote>{q}</blockquote>
@@ -120,7 +120,7 @@ export default function Home() {
       <section className="section center closing">
         <div className="container">
           <h2 className="display small">Add a little forest to your home.</h2>
-          <p className="muted">Questions about sourcing or bulk orders? <a href="mailto:hello@nayanaa.in">hello@nayanaa.in</a></p>
+          <p className="muted">Questions about sourcing or bulk orders? <a href="mailto:hello@santalum.shop">hello@santalum.shop</a></p>
         </div>
       </section>
     </>

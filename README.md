@@ -1,6 +1,6 @@
-# Nayanaa — Sandalwood & Woodcraft Store
+# Santalum — Wood & Sandalwood E-commerce Template
 
-A frontend e-commerce web app for **Nayanaa**, a store selling sandalwood (*Santalum album*) and wood products. The layout and flows follow [unito.shop](https://unito.shop): soft pill navigation, minimal product tiles, "see it in context" setups, a "build your own" carousel, a two-column checkout and an announcement card. The theme is fixed to wood: parchment, sandalwood, walnut and turmeric tones, Fraunces + Manrope type, and wood-grain textures.
+A frontend e-commerce template, branded **Santalum**, for a store selling sandalwood (*Santalum album*) and wood products. The layout and flows follow [unito.shop](https://unito.shop): soft pill navigation, minimal product tiles, "see it in context" setups, a "build your own" carousel, a two-column checkout and an announcement card. The theme is fixed to wood: parchment, sandalwood, walnut and turmeric tones, Fraunces + Manrope type, and wood-grain textures.
 
 ## Run
 
@@ -27,7 +27,7 @@ npm run preview  # serve the production build
 
 Cart, wishlist, the applied discount code and the last order are saved in `localStorage`.
 
-**Demo discount codes:** `NAYANAA10` (10% off) and `CHANDAN15` (15% off). Free shipping applies over ₹2,500.
+**Demo discount codes:** `SANTALUM10` (10% off) and `CHANDAN15` (15% off). Free shipping applies over ₹2,500.
 
 ## Structure
 
